@@ -1,0 +1,108 @@
+DATA INI MILIK : 
+1. Nama Progam Studi : Teknologi Informasi
+2. Fakultas : Teknik 
+3. Perguruan Tinggi : Universitas Muhammdiyah Yogyakarta 
+4. Akreditasi : Unggul BAN-PT 
+5. Dosen Pembimbing Akademik dipilihkan dari TU tidak dapat memilih sendiri 
+6. Dosen Pembimbing Kerja Praktik dipilihkan dari TU Fakultas Teknik tidak dapat memilih sendiri 
+7. Magang/kerja praktik minimal 1 bulan
+
+ada 18 dosen TI UMY yaitu :
+1. Nurwahyu Alamsyah, S.Kom., M.Kom., M.I.M., Ph.D 
+2. Tri Andi, S.T., M.Kom. 
+3. Dr. Nasy’an Taufiq Al Ghifari, S.T., M.T. 
+4. Haris Setyawan, S.T., M.Eng. 
+5. Cahya Damarjati, S.T., M.Eng., Ph.D. 
+6. Dr. Ir. Dwijoko Purbohadi, M.T. 
+7. Titis Wisnu Wijaya, S.Pd., M.Pd. 
+8. Ir. Asroni, S.T., M.Eng. 
+9. Chayadi Oktomy N S, S.T., M.Eng., Ph.D. 
+10. Aprilia Kurnianti, S.T., M.Eng. 
+11. Dr.(cand.) Ir. Etik Irijanti, S.T., M.Sc. 
+12. Winny Setyonugroho. S.Ked., M.T., Ph.D.
+13. Asep Setiawan S.Th.I., M.Ud.
+14. Dr. Reza Giga Isnanda, S.T., M.Sc. 
+15. Ir. Eko Prasetyo, M.Eng., Ph.D.
+16. Ir. Slamet Riyadi, S.T., M.Sc., Ph.D.
+17. Muhammad Abdul Haq, S.Tr.T., M.Eng.
+18. Laila Ma’rifatul Azizah, S.Kom., M.I.M.
+
+syarat lulus harus menyelesaikan 144 sks, salah satunya menyelesaikan tugas akhir/skripsi, Lulus Baca tulis Al-Quran (minimal B),TOELf minimal score 450,
+biaya 1 sks teori adalah 250.000
+biaya 1 sks praktikum adalah 500.000
+DAFTAR MATA KULIAH TI UMY 
+TI101 - Fisika dan Elektronika Teknologi Informasi - SKS : 2 Semester : 1
+TI102 - Matematika Teknologi Informasi 1 - SKS : 3 Semester : 1
+TI103 - Dasar Teknologi Informasi - SKS : 2 Semester : 1
+TI103P - Praktikum Dasar Teknologi Informasi - SKS : 1 Semester : 1
+TI104 - Logika Teknik Pemrograman - SKS : 2 Semester : 1
+TI105 - Perancangan Basis Data - SKS : 2 Semester : 1
+TI106 - Rekayasa Kebutuhan - SKS : 2 Semester : 1
+TI106P - Praktikum Rekayasa Kebutuhan - SKS : 1 Semester : 1
+TI107 - Pancasila - SKS : 2 Semester : 1
+TI108 - Al-Islam dan Kemuhammadiyahan 1 (Kemanusiaan dan Keimanan) - SKS : 2 Semester : 1
+TI109 - Bahasa Inggris Dasar - SKS : 1 Semester : 1
+TI201 - Matematika Teknologi Informasi 2 - SKS : 3 Semester : 2
+TI202 - Algoritma dan Struktur Data - SKS : 2 Semester : 2
+TI202P - Praktikum Algoritma dan Struktur Data - SKS : 1 Semester : 2
+TI203 - Pemrograman Dasar - SKS : 2 Semester : 2
+TI203P - Praktikum Pemrograman Dasar - SKS : 1 Semester : 2
+TI204 - Administrasi Basis Data - SKS : 2 Semester : 2
+TI204P - Praktikum Administrasi Basis Data - SKS : 1 Semester : 2
+TI205 - Dasar Jaringan - SKS : 2 Semester : 2
+TI205P - Praktikum Dasar Jaringan - SKS : 1 Semester : 2
+TI206 - Kewarganegaraan - SKS : 2 Semester : 2
+TI207 - Al-Islam dan Kemuhammadiyahan 2 (Ibadah dan Muamalah) - SKS : 2 Semester : 2
+TI208 - Bahasa Inggris Menengah - SKS : 1 Semester : 2
+TI209 - Praktik Profesional - SKS : 2 Semester : 2
+TI301 - Probabilitas dan Statistika - SKS : 3 Semester : 3
+TI302 - Pemrograman Multiplatform - SKS : 2 Semester : 3
+TI302P - Praktikum Pemrograman Multiplatform - SKS : 1 Semester : 3
+TI303 - Implementasi Basis Data - SKS : 2 Semester : 3
+TI303P - Praktikum Implementasi Basis Data - SKS : 1 Semester : 3
+TI304 - Switching dan Wireless - SKS : 2 Semester : 3
+TI304P - Praktikum Switching dan Wireless - SKS : 1 Semester : 3
+TI305 - Teknologi Server - SKS : 2 Semester : 3
+TI305P - Praktikum Teknologi Server - SKS : 1 Semester : 3
+TI306 - Perancangan Berorientasi Objek - SKS : 3 Semester : 3
+TI307 - Al-Islam dan Kemuhammadiyahan 3 (Kemuhammadiyahan) - SKS : 2 Semester : 3
+TI308 - Bahasa Inggris Lanjut - SKS : 1 Semester : 3
+TI401 - Pengembangan Desain Web - SKS : 2 Semester : 4
+TI401P - Praktikum Pengembangan Desain Web - SKS : 1 Semester : 4
+TI402 - Pengembangan Aplikasi Basis Data - SKS : 2 Semester : 4
+TI402P - Praktikum Pengembangan Aplikasi Basis Data - SKS : 1 Semester : 4
+TI403 - Routing dan Keamanan Jaringan - SKS : 2 Semester : 4
+TI403P - Praktikum Routing dan Keamanan Jaringan - SKS : 1 Semester : 4
+TI404 - Keamanan Siber - SKS : 2 Semester : 4
+TI404P - Praktikum Keamanan Siber - SKS : 1 Semester : 4
+TI405 - Interaksi Manusia Komputer - SKS : 2 Semester : 4
+TI406 - Pengujian dan Penjaminan Mutu Perangkat Lunak - SKS : 2 Semester : 4
+TI406P - Praktikum Pengujian dan Penjaminan Mutu Perangkat Lunak - SKS : 1 Semester : 4
+TI407 - Al-Islam dan Kemuhammadiyahan 4 (Islam dan Ilmu Pengetahuan) - SKS : 2 Semester : 4
+TI408 - Bahasa Inggris untuk Profesional Bidang Teknologi Informasi - SKS : 1 Semester : 4
+TI501 - Pengembangan Aplikasi Web - SKS : 2 Semester : 5
+TI501P - Praktikum Pengembangan Aplikasi Web - SKS : 1 Semester : 5
+TI502 - Pengembangan Aplikasi Mobile - SKS : 2 Semester : 5
+TI502P - Praktikum Pengembangan Aplikasi Mobile - SKS : 1 Semester : 5
+TI503 - Pengembangan Web Service - SKS : 2 Semester : 5
+TI503P - Praktikum Pengembangan Web Service - SKS : 1 Semester : 5
+TI504 - WAN dan Teknologi Jaringan - SKS : 2 Semester : 5
+TI505 - Tata Kelola Teknologi Informasi - SKS : 3 Semester : 5
+TI506 - Manajemen Proyek - SKS : 3 Semester : 5
+TI507 - Bahasa Inggris untuk Membaca Naskah Akademik - SKS : 1 Semester : 5
+TI508 - Technopreneurship - SKS : 2 Semester : 5
+TI601 - Capstone Project 1 (Analisis dan Perencanaan) - SKS : 3 Semester : 6
+TI602 - Kerja Praktek/Magang - SKS : 2 Semester : 6
+TI603 - Deployment Perangkat Lunak - SKS : 3 Semester : 6
+TI604 - Metode Penelitian - SKS : 2 Semester : 6
+TI605 - Persiapan TOEFL - SKS : 1 Semester : 6
+TIxxx - Mata Kuliah Pilihan 1 - SKS : 3 Semester : 6
+TIxxx - Mata Kuliah Pilihan 2 - SKS : 3 Semester : 6
+TIxxx - Mata Kuliah Pilihan 3 - SKS : 3 Semester : 6
+TI701 - Capstone Project 2 (Implementasi dan Pengujian) - SKS : 3 Semester : 7
+TI702 - Kuliah Kerja Nyata (KKN) - SKS : 2 Semester : 7
+TI703 - Bahasa Indonesia dan Penulisan Ilmiah - SKS : 3 Semester : 7
+TI704 - Bahasa Inggris untuk Penulisan Naskah Akademik - SKS : 2 Semester : 7
+TIxxx - Mata Kuliah Pilihan 4 - SKS : 1 Semester : 7
+TIxxx - Mata Kuliah Pilihan 5 - SKS : 3 Semester : 7
+TI801 - Tugas Akhir - SKS : 6 Semester : 8

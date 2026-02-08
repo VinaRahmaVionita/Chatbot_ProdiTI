@@ -1,0 +1,31 @@
+DAFTAR MATA KULIAH PEMINATAN MAHASISWA :
+
+ini untuk mahasiswa yang peminatan pemrogaman: 
+(TIPR01 - Pengembangan Game - SKS : 3 Semester : Ganjil
+TIPR02 - Teknologi Multimedia - SKS : 3 Semester : Ganjil
+TIPR03 - Pemrograman Web Framework - SKS : 3 Semester : Genap
+TIPR04 - Pengembangan Aplikasi Mobile Lanjut - SKS : 3 Semester : Genap
+TIPR05 - Pemrograman Internet of Things - SKS : 3 Semester : Genap)
+
+ini untuk mahasiswa yang peminatan database:
+(TIDA01 - Computer Vision - SKS : 3 Semester : Ganjil
+TIDA03 - Analisis Big Data - SKS : 3 Semester : Ganjil
+TIDA02 - Kecerdasan Buatan Terapan - SKS : 3 Semester : Genap
+TIDA04 - Basis Data Awan - SKS : 3 Semester : Genap
+TIDA05 - Pusat Data - SKS : 3 Semester : Genap)
+
+ini untuk mahasiswa yang peminatan jaringan:
+(TINE01 - Blockchain - SKS : 3 Semester : Ganjil
+TINE02 - CyberOps - SKS : 3 Semester : Ganjil
+TINE03 - Core Network - SKS : 3 Semester : Genap
+TINE04 - Programmable Infrastructure - SKS : 3 Semester : Genap
+TINE05 - Routing Lanjut - SKS : 3 Semester : Genap)
+
+ini untuk mahasiswa yang peminatan UI/UX:
+(TIUX01 - Serious Game - SKS : 3 Semester : Ganjil
+TIUX02 - Prototyping - SKS : 3 Semester : Ganjil
+TIUX03 - Aplikasi Multimedia - SKS : 3 Semester : Genap
+TIUX04 - Desain Game - SKS : 3 Semester : Genap
+TIUX05 - Evaluasi Pengguna - SKS : 3 Semester : Genap)
+
+

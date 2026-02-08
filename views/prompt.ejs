@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Prompt</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8faf9;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #ffcccc;
+      /* border merah lembut */
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      height: 60px;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left img {
+      height: 32px;
+    }
+
+    .header-title {
+      font-weight: bold;
+      color: #b30000;
+      /* merah utama */
+      font-size: 19px;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #b30000;
+      margin-right: 10px;
+    }
+
+    /* ===== WRAPPER ===== */
+    .content-wrapper {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 60px);
+      transition: all 0.3s ease;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 240px;
+      background-color: #ffffff;
+      border-right: 1px solid #ffcccc;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 15px;
+      box-shadow: 2px 0 5px rgba(179, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .sidebar.hidden {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+
+    .profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid #b30000;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+    }
+
+    .profile-info strong {
+      color: #b30000;
+    }
+
+    .menu {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 10px 15px;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 14px;
+      cursor: pointer;
+      color: #b30000;
+      transition: all 0.2s;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background-color: #b30000;
+      color: #fff;
+    }
+
+    .menu hr {
+      border: none;
+      border-top: 1px solid #ffcccc;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #f8faf9;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .prompt-header {
+      background-color: #ffffff;
+      border: 2px solid #ffcccc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #333;
+      /* merah utama */
+      box-shadow: 0 2px 5px rgba(179, 0, 0, 0.1);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-success {
+      background-color: #b30000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-success:hover {
+      background-color: #8a0000;
+    }
+
+    .btn-warning {
+      background-color: #ffcccc;
+      color: #b30000;
+      border: 1px solid #b30000;
+      border-radius: 8px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background-color: #b30000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover {
+      background-color: #8a0000;
+    }
+
+    /* ===== TABLE ===== */
+    table {
+      background-color: #fff;
+      border-collapse: collapse;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      background-color: #ffe5e5;
+      color: #b30000;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ffcccc;
+    }
+
+    tr:hover {
+      background-color: #fff7f7;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(179, 0, 0, 0.25);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      border-radius: 14px;
+      padding: 28px 30px;
+      width: 420px;
+      box-shadow: 0 3px 15px rgba(179, 0, 0, 0.2);
+      text-align: left;
+      animation: slideDown 0.3s ease;
+      border: 2px solid #ffcccc;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #b30000;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ffcccc;
+      padding-bottom: 10px;
+    }
+
+    .modal-content label {
+      font-weight: 500;
+      color: #333;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ffcccc;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== MODAL ACTION BUTTONS ===== */
+    .btn-cancel {
+      background-color: #fff;
+      border: 1px solid #b30000;
+      border-radius: 8px;
+      color: #b30000;
+      padding: 8px 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background-color: #b30000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-save:hover {
+      background-color: #8a0000;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-form input {
+      padding: 8px;
+      width: 300px;
+      border-radius: 8px;
+      border: 1px solid #ffcccc;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ===== MODAL LOGOUT (disamakan dengan halaman history) ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* Modal LOGOUT khusus */
+    .modal-logout {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      width: 300px;
+      animation: fadeIn 0.2s ease;
+    }
+
+
+    .modal-content h3 {
+      color: #b30000;
+      margin-bottom: 10px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-confirm {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-cancel {
+      background-color: #ccc;
+      color: black;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-confirm:hover {
+      background-color: #b02a37;
+    }
+
+    .btn-cancel:hover {
+      background-color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-left">
+      <button class="toggle-btn" id="toggleSidebar">☰</button>
+      <img src="/images/logo.jpg" alt="UMY Logo" />
+      <span class="header-title">Chatbot Prodi Teknologi Informasi</span>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="sidebar" id="sidebar">
+      <div class="profile">
+        <img src="<%= profileImage || '/images/default-avatar.png' %>" alt="Foto Profil" />
+        <div class="profile-info">
+          <strong>
+            <%= fullname %>
+          </strong><br />
+          <span>
+            <%= username %>
+          </span>
+        </div>
+      </div>
+
+      <div class="menu">
+        <button onclick="window.location.href='/prompt'" class="active"><i class="fa-solid fa-brain"></i>
+          Prompt</button>
+        <button onclick="window.location.href='/layanan/data-layanan'"><i class="fa-solid fa-table"></i> Data
+          Layanan</button>
+        <hr />
+        <button onclick="openLogoutModal()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="prompt-header">Manajemen Prompt</div>
+
+      <div class="top-bar">
+        <form action="/prompt" method="get" class="search-form">
+          <input type="text" name="keyword" placeholder="Cari pertanyaan..." value="<%= keyword %>" />
+          <button class="btn-success"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+        </form>
+        <button class="btn-success" id="btnOpenAddModal"><i class="fa-solid fa-plus"></i> Tambah Prompt</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Pertanyaan</th>
+            <th>Kategori</th>
+            <th>Dibuat Pada</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (prompts.length===0) { %>
+            <tr>
+              <td colspan="5">Tidak ada prompt tersebut.</td>
+            </tr>
+            <% } else { %>
+              <% prompts.forEach((p, i)=> { %>
+                <tr>
+                  <td>
+                    <%= i + 1 %>
+                  </td>
+                  <td>
+                    <%= p.pertanyaan %>
+                  </td>
+                  <td>
+                    <%= p.category %>
+                  </td>
+                  <td>
+                    <%= new Date(p.created_at).toLocaleString("id-ID") %>
+                  </td>
+                  <td>
+                    <button class="btn-warning btn-sm"
+                      onclick="openEditModal('<%= p.id %>', '<%- p.pertanyaan %>', '<%- p.category %>')"><i
+                        class="fa-solid fa-pen"></i></button>
+                    <button class="btn-danger btn-sm" onclick="openDeleteModal('<%= p.id %>')"><i
+                        class="fa-solid fa-trash-can"></i></button>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Tambah -->
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <h3>Tambah Prompt</h3>
+      <form action="/prompt/add" method="post">
+        <label>Pertanyaan</label>
+        <input type="text" name="pertanyaan" placeholder="Tulis pertanyaan..." required />
+        <label>Kategori</label>
+        <input type="text" name="category" placeholder="Masukkan kategori..." required />
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeAddModal()">Batal</button>
+          <button type="submit" class="btn-save">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h3>Edit Prompt</h3>
+      <form id="editForm" method="post">
+        <label>Pertanyaan</label>
+        <input type="text" id="editPertanyaan" name="pertanyaan" required />
+        <label>Kategori</label>
+        <input type="text" id="editCategory" name="category" required />
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeEditModal()">Batal</button>
+          <button type="submit" class="btn-save">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Hapus -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content">
+      <h3>Hapus Prompt</h3>
+      <p>Apakah kamu yakin ingin menghapus prompt ini?</p>
+      <div class="modal-actions">
+        <a id="confirmDelete" href="#" class="btn-danger">Ya, Hapus</a>
+        <button type="button" class="btn-success" onclick="closeDeleteModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="logoutModal" class="modal">
+    <div class="modal-logout">
+      <h3>Konfirmasi Logout</h3>
+      <p>Apakah Anda yakin ingin logout?</p>
+      <div class="modal-buttons">
+        <button class="btn-cancel" onclick="closeLogoutModal()">Batal</button>
+        <button class="btn-confirm" onclick="window.location.href='/logout'">Logout</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("toggleSidebar").onclick = () => sidebar.classList.toggle("hidden");
+
+    // Add Modal
+    const addModal = document.getElementById("addModal");
+    document.getElementById("btnOpenAddModal").onclick = () => addModal.style.display = "flex";
+    function closeAddModal() { addModal.style.display = "none"; }
+
+    // Edit Modal
+    const editModal = document.getElementById("editModal");
+    const editForm = document.getElementById("editForm");
+    const editPertanyaan = document.getElementById("editPertanyaan");
+    const editCategory = document.getElementById("editCategory");
+
+    function openEditModal(id, pertanyaan, category) {
+      editForm.action = "/prompt/edit/" + id;
+      editPertanyaan.value = pertanyaan;
+      editCategory.value = category;
+      editModal.style.display = "flex";
+    }
+    function closeEditModal() { editModal.style.display = "none"; }
+
+    // Delete Modal
+    const deleteModal = document.getElementById("deleteModal");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    function openDeleteModal(id) {
+      confirmDelete.href = "/prompt/delete/" + id;
+      deleteModal.style.display = "flex";
+    }
+    function closeDeleteModal() { deleteModal.style.display = "none"; }
+
+    // Tutup jika klik di luar
+    window.onclick = (e) => {
+      if (e.target === addModal) closeAddModal();
+      if (e.target === editModal) closeEditModal();
+      if (e.target === deleteModal) closeDeleteModal();
+    };
+
+    function openLogoutModal() {
+      document.getElementById("logoutModal").style.display = "flex";
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logoutModal").style.display = "none";
+    }
+
+  </script>
+</body>
+
+</html>

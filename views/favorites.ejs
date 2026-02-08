@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Favorit</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8faf9;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #ffcccc;
+      /* border merah lembut */
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      height: 60px;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left img {
+      height: 32px;
+    }
+
+    .header-title {
+      font-weight: bold;
+      color: #b30000;
+      /* merah utama */
+      font-size: 19px;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #b30000;
+      margin-right: 10px;
+    }
+
+    /* ===== WRAPPER ===== */
+    .content-wrapper {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 60px);
+      transition: all 0.3s ease;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: 240px;
+      background-color: #ffffff;
+      border-right: 1px solid #ffcccc;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 15px;
+      box-shadow: 2px 0 5px rgba(179, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .sidebar.hidden {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+
+    .profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid #b30000;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+    }
+
+    .profile-info strong {
+      color: #b30000;
+    }
+
+    .menu {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 10px 15px;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 14px;
+      cursor: pointer;
+      color: #b30000;
+      transition: all 0.2s;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background-color: #b30000;
+      color: #fff;
+    }
+
+    .menu hr {
+      border: none;
+      border-top: 1px solid #ffcccc;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #f8faf9;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* HEADER FAVORIT */
+    .favorites-header {
+      background-color: #ffffff;
+      border: 2px solid #ffcccc;
+      color: #333;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      /* merah utama */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* CHAT BUBBLE */
+    .chat-bubble {
+      background-color: #ffe5e5;
+      /* latar merah muda */
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border: 1px solid #ffcccc;
+      /* border merah lembut */
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .chat-bubble:hover {
+      transform: scale(1.01);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-text {
+      color: #333;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    /* READ MORE */
+    .read-more {
+      display: inline-block;
+      margin-top: 8px;
+      color: #b30000;
+      /* merah */
+      font-size: 0.9em;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* WAKTU */
+    .chat-time {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: #777;
+      margin-top: 8px;
+    }
+
+    .chat-time i {
+      color: #999;
+    }
+
+    /* FAVORITE ICON */
+    .chat-fav {
+      color: #b30000;
+      /* merah utama */
+      font-size: 18px;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .chat-fav:hover {
+      color: #8a0000;
+      /* merah gelap */
+    }
+
+    /* ===== MODAL LOGOUT (disamakan dengan halaman history) ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      width: 300px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-content h3 {
+      color: #b30000;
+      margin-bottom: 10px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-confirm {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-cancel {
+      background-color: #ccc;
+      color: black;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-confirm:hover {
+      background-color: #b02a37;
+    }
+
+    .btn-cancel:hover {
+      background-color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-left">
+      <button class="toggle-btn" id="toggleSidebar">☰</button>
+      <img src="/images/logo.jpg" alt="UMY Logo" />
+      <span class="header-title">Chatbot Prodi Teknologi Informasi</span>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="sidebar" id="sidebar">
+      <div class="profile">
+        <img src="<%= profileImage || '/default-avatar.png' %>" alt="User Avatar" />
+        <div class="profile-info">
+          <strong>
+            <%= fullname %>
+          </strong>
+          <span>
+            <%= username %>
+          </span>
+        </div>
+      </div>
+
+      <div class="menu">
+        <button onclick="window.location.href='/chat'"><i class="fa-solid fa-up-right-from-square"></i> Obrolan
+          Baru</button>
+        <button onclick="window.location.href='/chat/favorites'"><i class="fa-solid fa-heart"></i> Favorit</button>
+        <button onclick="window.location.href='/chat/history'"><i class="fa-solid fa-clock-rotate-left"></i>
+          Riwayat</button>
+        <button onclick="window.location.href='/dokumen'"><i class="fa-solid fa-folder-open"></i> Dokumen</button>
+        <hr />
+        <button onclick="openLogoutModal()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="favorites-header">Chat Favorit</div>
+
+      <% if (favorites.length===0) { %>
+        <p style="text-align:center; color:gray;">Belum ada pesan favorit</p>
+        <% } else { %>
+          <% favorites.forEach(fav=> {
+            const cleaned = fav.message
+            .replace(/\*\*/g, '')
+            .replace(/\*/g, '')
+            .replace(/__|_/g, '')
+            .replace(/`/g, '');
+            const isLong = cleaned.length > 200;
+            const shortText = cleaned.substring(0, 200);
+            const safeFull = cleaned.replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
+            %>
+            <div class="chat-bubble" data-id="<%= fav.id %>" data-full="<%- safeFull %>">
+              <div class="chat-fav" title="Hapus dari favorit">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="chat-text">
+                <span class="text-content">
+                  <%= isLong ? shortText + '...' : cleaned %>
+                </span>
+                <% if (isLong) { %><span class="read-more">Baca Selengkapnya</span>
+                  <% } %>
+              </div>
+              <div class="chat-time">
+                <i class="fa-regular fa-clock"></i>
+                <%= new Date(fav.created_at).toLocaleTimeString('id-ID') %>
+              </div>
+            </div>
+            <% }) %>
+              <% } %>
+    </div>
+  </div>
+  <!-- Modal Logout -->
+  <div id="logoutModal" class="modal">
+    <div class="modal-content">
+      <h3>Konfirmasi Logout</h3>
+      <p>Apakah Anda yakin ingin logout?</p>
+      <div class="modal-buttons">
+        <button class="btn-cancel" onclick="closeLogoutModal()">Batal</button>
+        <button class="btn-confirm" onclick="window.location.href='/logout'">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Bersihkan markdown
+    function cleanMarkdown(text) {
+      return text
+        .replace(/\*\*/g, '')
+        .replace(/\*/g, '')
+        .replace(/__|_/g, '')
+        .replace(/`/g, '')
+        .trim();
+    }
+
+    // Sidebar toggle
+    document.getElementById("toggleSidebar").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("hidden");
+    });
+
+    // Toggle favorit
+    document.querySelectorAll(".chat-fav i").forEach(icon => {
+      icon.addEventListener("click", async () => {
+        const bubble = icon.closest(".chat-bubble");
+        const id = bubble.dataset.id;
+
+        try {
+          const response = await fetch("/chat/favorite", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id })
+          });
+
+          const data = await response.json();
+          if (data.success && !data.is_favorite) {
+            bubble.style.transition = "all 0.3s ease";
+            bubble.style.opacity = "0";
+            bubble.style.transform = "translateY(-10px)";
+            setTimeout(() => bubble.remove(), 300);
+          }
+        } catch (err) {
+          console.error("Gagal toggle favorit:", err);
+        }
+      });
+    });
+
+    // Baca Selengkapnya
+    document.querySelectorAll(".chat-bubble").forEach(bubble => {
+      const readMoreBtn = bubble.querySelector(".read-more");
+      if (!readMoreBtn) return;
+
+      readMoreBtn.addEventListener("click", () => {
+        const fullText = bubble.getAttribute("data-full") || "";
+        const textEl = bubble.querySelector(".text-content");
+
+        const formatted = cleanMarkdown(fullText)
+          .replace(/\r?\n/g, "<br>")
+          .replace(/\s\s+/g, " ");
+
+        textEl.innerHTML = formatted;
+        readMoreBtn.style.display = "none";
+      });
+    });
+
+    function openLogoutModal() {
+      document.getElementById("logoutModal").style.display = "flex";
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logoutModal").style.display = "none";
+    }
+  </script>
+</body>
+
+</html>
